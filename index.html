@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waldorf Woodworking Projects</title>
+<style>
+:root{--bg:#f6f7f2;--surface:#fff;--ink:#2a2119;--muted:#6b6658;--line:#e0e4d6;--accent:#5b7239;--accent-ink:#fff;--chip:#eaeee0;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+header{max-width:62rem;margin:0 auto;padding:3rem 1.25rem 1.25rem}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.01em}
+.lead{max-width:38rem;color:var(--muted);margin:.75rem 0 0;font-size:1.0625rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:62rem;margin:0 auto;padding:.75rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+label.f{display:flex;flex-direction:column;font-size:.8125rem;color:var(--muted);gap:.15rem}
+select,button.act{font:inherit;font-size:.9375rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;min-height:2.5rem}
+button.act{cursor:pointer;align-self:flex-end}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.count{margin-left:auto;align-self:flex-end;color:var(--muted);font-size:.9375rem;padding-bottom:.55rem}
+main{max-width:62rem;margin:0 auto;padding:1.25rem}
+#grid{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;width:100%;padding:.85rem .5rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:inherit;font:inherit}
+.card img{display:block;width:7.5rem;height:5.5rem;object-fit:cover;border-radius:3px;background:var(--chip)}
+.card .cap{min-width:0}
+.card .desc{margin:.3rem 0 0;font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h2{font-size:1.1875rem}
+.no{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400;margin-right:.4rem}
+.card .meta{margin-top:.25rem;font-size:.875rem;color:var(--muted)}
+.card:hover{background:var(--surface)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.empty{padding:3rem 0;text-align:center;color:var(--muted)}
+.empty button{margin-top:.75rem}
+dialog{width:min(52rem,94vw);max-height:92vh;overflow-y:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(20,18,12,.7)}
+header .act{margin-top:1rem}
+.d-in{padding:1.25rem;display:grid;gap:1rem}
+.d-main{width:100%;max-height:60vh;object-fit:contain;background:var(--chip);border-radius:4px}
+.thumbs{display:flex;gap:.5rem;flex-wrap:wrap}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;line-height:0}
+.thumbs button[aria-current="true"]{border-color:var(--accent)}
+.thumbs img{width:4.5rem;height:4.5rem;object-fit:cover;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:999px;padding:.15rem .7rem;font-size:.875rem}
+.d-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.d-head h2{font-size:1.75rem}
+.d-desc{white-space:pre-line;overflow-wrap:anywhere;max-width:42rem;margin:0;line-height:1.65}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.9375rem}
+dt{color:var(--muted)}dd{margin:0}
+footer{max-width:62rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:var(--muted);font-size:.875rem}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Waldorf Woodworking Projects</h1>
+  <p class="lead" id="lead">Projects shared by woodworking teachers in Waldorf elementary schools around the world. Filter by grade, country or tool, or shuffle for something unexpected.</p>
+  <button class="act primary" id="aboutBtn" type="button">About the project</button>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <label class="f">Grade<select id="fGrade"><option value="">All grades</option></select></label>
+  <label class="f">Country<select id="fCountry"><option value="">All countries</option></select></label>
+  <label class="f">Tool<select id="fTool"><option value="">All tools</option></select></label>
+  <label class="f">Sort by<select id="sort">
+    <option value="random">Random order</option>
+    <option value="country">Country</option>
+    <option value="grade">Grade</option>
+    <option value="num">Project number</option>
+    <option value="name">Project name</option>
+  </select></label>
+  <button class="act primary" id="shuffle" type="button">Shuffle</button>
+  <span class="count" id="count" aria-live="polite"></span>
+</div></div>
+
+<main><div id="grid"></div></main>
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-labelledby="dName"><div class="d-in" id="dBody"></div></dialog>
+<dialog id="aboutDlg" aria-labelledby="aboutTitle"><div class="d-in" id="aboutBody"></div></dialog>
+
+<script>
+/* ---- Settings ----
+   csvUrl: paste the "Publish to web" CSV link of your Google Sheet here.
+   While it is empty, the page shows the sample projects below. */
+const CONFIG = {
+  csvUrl: '',
+  maxProjects: 20,
+  /* "About the project" window. Put your photo next to index.html and set its file name here. */
+  about: {
+    title: 'About the project',
+    photo: 'about.jpg',
+    photoAlt: 'The teacher holding a woodworking project',
+    paragraphs: [
+      'This collection gathers woodworking projects made by students in Waldorf elementary schools around the world, shared by their teachers.',
+      'Replace this paragraph with a few words about yourself and why you started the collection.'
+    ]
+  }
+};
+
+const SAMPLE_COLORS = ['#b98a55','#8d6b45','#c9a272','#7a5a3a','#a8794a','#6f8250','#c2a37a','#94704a'];
+const ph = (label, i) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${i % 3 === 0 ? 800 : i % 3 === 1 ? 600 : 700}"><rect width="100%" height="100%" fill="${SAMPLE_COLORS[i % 8]}"/><text x="50%" y="50%" fill="#fff" font-family="Georgia,serif" font-size="34" text-anchor="middle">${label}</text></svg>`);
+const SAMPLE = [
+  ['Carved spoon','Grade 4;Grade 5','Germany','Axe;Spoon knife;Knife;Sandpaper','Each child carves a spoon from green birch, finishing with oil.'],
+  ['Wooden bowl','Grade 6','USA','Mallet;Spoon knife;Scraper','Hollowed bowls with a hand-worked rim.'],
+  ['Spinning top','Grade 4','Israel','Saw;Sandpaper;Drill','A simple top turned by hand, then painted.'],
+  ['Toy boat','Grade 5;Grade 6','Brazil','Saw;Plane;Sandpaper;Hammer','A small sailing boat with a pegged mast.'],
+  ['Stool','Grade 8','Switzerland','Draw knife;Saw;Plane;Drill;Hammer','A three-legged stool with wedged joints.'],
+  ['Mallet','Grade 7','Norway','Spokeshave;Knife;Sandpaper','Students make the very tool they will use next year.'],
+  ['Wooden box with lid','Grade 7;Grade 8','Australia','Saw;Plane;Hand screwdriver','A small box with a sliding lid.'],
+  ['Hand puppet head','Grade 4','Germany','Knife;Sandpaper','Carved heads for a class puppet play.']
+].map((r, i) => ({ num:i+1, name:r[0], grades:r[1].split(';'), country:r[2], school:'Sample School', tools:r[3].split(';'), description:r[4], images:[ph(r[0], i), ph(r[0]+' (side)', i+3)] }));
+
+/* ---- CSV ---- */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){r.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+    else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+const list = s => (s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+const urls = s => (s||'').split(/[\s,]+/).filter(x=>/^https?:\/\//.test(x));
+
+/* Accepts one row per teacher (columns p1_name, p1_images, ... p20_description,
+   plus country, school, approved) or one row per project (name, images, ...). */
+function toProjects(rows){
+  const kinds = {name:'name',photo:'images',image:'images',grade:'grades',tool:'tools',description:'description'};
+  const keyOf = h => {
+    if(/^p\d+_(name|images|grades|tools|description)$/.test(h)) return h;
+    const m = h.match(/project\s*#?(\d+)\D*?(name|photo|image|grade|tool|description)/);
+    if(m) return `p${m[1]}_${kinds[m[2]]}`;
+    if(h.includes('country')) return 'country';
+    if(h.includes('school')) return 'school';
+    if(h.includes('approved')) return 'approved';
+    return h;
+  };
+  const head = rows[0].map(h=>keyOf(h.trim().toLowerCase()));
+  const hasApproved = head.includes('approved');
+  const wide = head.includes('p1_name');
+  const out = []; let num = 0;
+  rows.slice(1).forEach(cells=>{
+    const row = {}; head.forEach((h,i)=>row[h]=cells[i]||'');
+    const ok = !hasApproved || /^(yes|true|1|x|✓)$/i.test(row.approved.trim());
+    const ns = wide ? Array.from({length:CONFIG.maxProjects},(_,i)=>i+1) : [''];
+    ns.forEach(n=>{
+      const g = k => row[n ? `p${n}_${k}` : k];
+      if(!g('name')) return;
+      num++; if(!ok) return;
+      out.push({ num, name:g('name').trim(), images:urls(g('images')), grades:list(g('grades')),
+        tools:list(g('tools')), description:(g('description')||'').trim(),
+        country:(row.country||'').trim(), school:(row.school||'').trim() });
+    });
+  });
+  return out;
+}
+
+/* ---- State and rendering ---- */
+let all = [], view = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gradeNum = g => parseInt((g.match(/\d+/)||[99])[0],10);
+const minGrade = p => Math.min(...(p.grades.length ? p.grades.map(gradeNum) : [99]));
+
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function fillSelect(id, values, numeric){
+  const el = $(id), first = el.firstElementChild.outerHTML;
+  const v = [...new Set(values)].sort(numeric ? (a,b)=>gradeNum(a)-gradeNum(b) : (a,b)=>a.localeCompare(b));
+  el.innerHTML = first + v.map(x=>`<option>${esc(x)}</option>`).join('');
+}
+
+function apply(reshuffle){
+  const g = $('fGrade').value, c = $('fCountry').value, t = $('fTool').value, s = $('sort').value;
+  view = all.filter(p => (!g||p.grades.includes(g)) && (!c||p.country===c) && (!t||p.tools.includes(t)));
+  if(s==='random'){ if(reshuffle) all = shuffleArr(all.slice()); view = all.filter(p=>view.includes(p)); }
+  if(s==='country') view.sort((a,b)=>a.country.localeCompare(b.country)||a.name.localeCompare(b.name));
+  if(s==='grade') view.sort((a,b)=>minGrade(a)-minGrade(b)||a.name.localeCompare(b.name));
+  if(s==='name') view.sort((a,b)=>a.name.localeCompare(b.name));
+  if(s==='num') view.sort((a,b)=>a.num-b.num);
+  render();
+}
+
+function render(){
+  $('count').textContent = view.length + (view.length===1 ? ' project' : ' projects');
+  if(!view.length){
+    $('grid').innerHTML = '<div class="empty"><p>No projects match these filters.</p><button class="act" type="button" id="clear">Show all projects</button></div>';
+    $('clear').onclick = () => { ['fGrade','fCountry','fTool'].forEach(i=>$(i).value=''); apply(false); };
+    return;
+  }
+  $('grid').innerHTML = view.map((p,i)=>`
+    <button class="card" type="button" data-i="${i}">
+      ${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '<span></span>'}
+      <div class="cap"><h2><span class="no">#${p.num}</span>${esc(p.name)}</h2>
+      <div class="meta">${esc([p.country, p.grades.join(', ')].filter(Boolean).join(' – '))}</div>
+      ${p.tools.length ? `<div class="meta">${esc(p.tools.join(', '))}</div>` : ''}
+      ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}</div>
+    </button>`).join('');
+}
+
+function openProject(p){
+  const imgs = p.images;
+  $('dBody').innerHTML = `
+    <div class="d-head"><h2 id="dName"><span class="no">#${p.num}</span>${esc(p.name)}</h2><button class="act" type="button" id="close">Close</button></div>
+    ${imgs.length ? `<img class="d-main" id="dMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">` : ''}
+    ${imgs.length>1 ? `<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-u="${esc(u)}" aria-label="Photo ${i+1}" ${i===0?'aria-current="true"':''}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <dl>
+      ${p.grades.length?`<dt>Grades</dt><dd>${esc(p.grades.join(', '))}</dd>`:''}
+      ${p.country?`<dt>Country</dt><dd>${esc(p.country)}</dd>`:''}
+      ${p.school?`<dt>School</dt><dd>${esc(p.school)}</dd>`:''}
+      ${p.tools.length?`<dt>Tools</dt><dd><ul class="chips">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></dd>`:''}
+    </dl>
+    ${p.description ? `<p class="d-desc">${esc(p.description)}</p>` : ''}`;
+  $('close').onclick = () => $('dlg').close();
+  $('dBody').querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{
+    $('dMain').src = b.dataset.u;
+    $('dBody').querySelectorAll('.thumbs button').forEach(x=>x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current','true');
+  });
+  $('dlg').showModal();
+}
+
+function openAbout(){
+  const a = CONFIG.about;
+  $('aboutBody').innerHTML = `
+    <div class="d-head"><h2 id="aboutTitle">${esc(a.title)}</h2><button class="act" type="button" id="aboutClose">Close</button></div>
+    ${a.photo ? `<img class="d-main" src="${esc(a.photo)}" alt="${esc(a.photoAlt)}" onerror="this.remove()">` : ''}
+    ${a.paragraphs.map(t=>`<p class="d-desc">${esc(t)}</p>`).join('')}`;
+  $('aboutClose').onclick = () => $('aboutDlg').close();
+  $('aboutDlg').showModal();
+}
+
+/* ---- Init ---- */
+async function init(){
+  try{
+    if(CONFIG.csvUrl){
+      const res = await fetch(CONFIG.csvUrl);
+      if(!res.ok) throw new Error(res.status);
+      all = toProjects(parseCSV(await res.text()));
+    } else {
+      all = SAMPLE.slice();
+      $('foot').textContent = 'Showing sample projects. Connect your spreadsheet in the page settings to show real submissions.';
+    }
+  }catch(e){
+    $('grid').innerHTML = '<div class="empty"><p>The projects could not be loaded. Please try again later.</p></div>';
+    return;
+  }
+  shuffleArr(all);
+  fillSelect('fGrade', all.flatMap(p=>p.grades), true);
+  fillSelect('fCountry', all.map(p=>p.country).filter(Boolean));
+  fillSelect('fTool', all.flatMap(p=>p.tools));
+  ['fGrade','fCountry','fTool','sort'].forEach(id=>$(id).onchange=()=>apply(false));
+  $('shuffle').onclick = () => { $('sort').value='random'; apply(true); };
+  $('grid').onclick = e => { const b = e.target.closest('.card'); if(b) openProject(view[+b.dataset.i]); };
+  $('dlg').addEventListener('click', e => { if(e.target===$('dlg')) $('dlg').close(); });
+  apply(false);
+}
+$('aboutBtn').onclick = openAbout;
+$('aboutDlg').addEventListener('click', e => { if(e.target===$('aboutDlg')) $('aboutDlg').close(); });
+init();
+</script>
+</body>
+</html>

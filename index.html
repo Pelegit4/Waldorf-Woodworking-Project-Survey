@@ -85,7 +85,7 @@ footer{max-width:62rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:var(--muted
    csvUrl: paste the "Publish to web" CSV link of your Google Sheet here.
    While it is empty, the page shows the sample projects below. */
 const CONFIG = {
-  csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRExtfLraO_QnTWvAwBr5oJIH3Ad-NggQw0XIoYwDftMb5Oh-dtTbvs_Ye0jFzj81EIGJpmbZd0ATnu/pubhtml',
+  csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRExtfLraO_QnTWvAwBr5oJIH3Ad-NggQw0XIoYwDftMb5Oh-dtTbvs_Ye0jFzj81EIGJpmbZd0ATnu/pub?output=csv',
   maxProjects: 20,
   /* "About the project" window. Put your photo next to index.html and set its file name here. */
   about: {
@@ -93,8 +93,8 @@ const CONFIG = {
     photo: 'about.jpg',
     photoAlt: 'The teacher holding a woodworking project',
     paragraphs: [
-      'This survey was created to share woodworking projects from Waldorf primary schools around the world. The goal is to share and be exposed to a variety of new ideas that we teachers can use in our woodworking classes with students at different stages.',
-      'My name is Peleg Bates. I teach woodworking at Rimon Waldorf primary school in Pardes Hanna, Israel. I wish that by seeing a wide range of possibilities, we as teachers can find the specific project that will support the special child we teach in the way that suits them best.'
+      'This collection gathers woodworking projects made by students in Waldorf elementary schools around the world, shared by their teachers.',
+      'Replace this paragraph with a few words about yourself and why you started the collection.'
     ]
   }
 };
@@ -125,34 +125,43 @@ function parseCSV(t){const rows=[];let r=[],f='',q=false;
 const list = s => (s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
 const urls = s => (s||'').split(/[\s,]+/).filter(x=>/^https?:\/\//.test(x));
 
-/* Accepts one row per teacher (columns p1_name, p1_images, ... p20_description,
-   plus country, school, approved) or one row per project (name, images, ...). */
+/* Reads the sheet by position: every header that looks like a project name starts a new project,
+   and the photos, grades, tools and description columns after it belong to that project.
+   Country, school and approved are read once per row. Works with any wording of the labels
+   that contains words such as name, photo, grade, tool, description. */
 function toProjects(rows){
-  const kinds = {name:'name',photo:'images',image:'images',grade:'grades',tool:'tools',description:'description'};
-  const keyOf = h => {
-    if(/^p\d+_(name|images|grades|tools|description)$/.test(h)) return h;
-    const m = h.match(/project\s*#?(\d+)\D*?(name|photo|image|grade|tool|description)/);
-    if(m) return `p${m[1]}_${kinds[m[2]]}`;
+  const kind = h => {
+    h = h.trim().toLowerCase();
+    if(h.includes('approved')) return 'approved';
+    if(/agree|consent/.test(h)) return '';
     if(h.includes('country')) return 'country';
     if(h.includes('school')) return 'school';
-    if(h.includes('approved')) return 'approved';
-    return h;
+    if(h.includes('name')) return 'name';
+    if(/photo|image|picture/.test(h)) return 'images';
+    if(h.includes('grade')) return 'grades';
+    if(h.includes('tool')) return 'tools';
+    if(h.includes('descri')) return 'description';
+    return '';
   };
-  const head = rows[0].map(h=>keyOf(h.trim().toLowerCase()));
-  const hasApproved = head.includes('approved');
-  const wide = head.includes('p1_name');
+  const cols = rows[0].map(kind);
+  const hasApproved = cols.includes('approved');
   const out = []; let num = 0;
   rows.slice(1).forEach(cells=>{
-    const row = {}; head.forEach((h,i)=>row[h]=cells[i]||'');
-    const ok = !hasApproved || /^(yes|true|1|x|✓)$/i.test(row.approved.trim());
-    const ns = wide ? Array.from({length:CONFIG.maxProjects},(_,i)=>i+1) : [''];
-    ns.forEach(n=>{
-      const g = k => row[n ? `p${n}_${k}` : k];
-      if(!g('name')) return;
+    const meta = {country:'', school:'', approved:''};
+    const projects = []; let cur = null;
+    cols.forEach((k,i)=>{
+      const v = (cells[i]||'').trim();
+      if(!k) return;
+      if(k in meta){ meta[k] = v; return; }
+      if(k==='name'){ cur = {name:v, images:'', grades:'', tools:'', description:''}; projects.push(cur); return; }
+      if(cur) cur[k] = v;
+    });
+    const ok = !hasApproved || /^(yes|true|1|x|✓)$/i.test(meta.approved);
+    projects.forEach(p=>{
+      if(!p.name) return;
       num++; if(!ok) return;
-      out.push({ num, name:g('name').trim(), images:urls(g('images')), grades:list(g('grades')),
-        tools:list(g('tools')), description:(g('description')||'').trim(),
-        country:(row.country||'').trim(), school:(row.school||'').trim() });
+      out.push({ num, name:p.name, images:urls(p.images), grades:list(p.grades), tools:list(p.tools),
+        description:p.description, country:meta.country, school:meta.school });
     });
   });
   return out;

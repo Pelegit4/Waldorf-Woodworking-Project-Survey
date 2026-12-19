@@ -5,35 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waldorf Woodworking Projects</title>
 <style>
-:root{--bg:#f6f7f2;--surface:#fff;--ink:#2a2119;--muted:#6b6658;--line:#e0e4d6;--accent:#5b7239;--accent-ink:#fff;--chip:#eaeee0;color-scheme:light}
+:root{--bg:#f7f8f3;--surface:#fff;--ink:#2a2119;--muted:#6b6658;--line:#e0e4d6;--accent:#4f6b2a;--accent-ink:#fff;--chip:#eaeee0;--c1:#4f6b2a;--c2:#a8640f;--c3:#2f6f93;--c4:#b04570;--c5:#6c52a3;--c6:#247a70;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;border-top:8px solid;border-image:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6)) 1;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
 header{max-width:62rem;margin:0 auto;padding:3rem 1.25rem 1.25rem}
-h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.01em;color:var(--accent)}
 .lead{max-width:38rem;color:var(--muted);margin:.75rem 0 0;font-size:1.0625rem}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:#fff6e4;border-bottom:2px solid #f0dcae}
 .bar-in{max-width:62rem;margin:0 auto;padding:.75rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 label.f{display:flex;flex-direction:column;font-size:.8125rem;color:var(--muted);gap:.15rem}
 select,button.act{font:inherit;font-size:.9375rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;min-height:2.5rem}
 button.act{cursor:pointer;align-self:flex-end}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+#shuffle{background:var(--c2);border-color:var(--c2)}
 .count{margin-left:auto;align-self:flex-end;color:var(--muted);font-size:.9375rem;padding-bottom:.55rem}
 main{max-width:62rem;margin:0 auto;padding:1.25rem}
-#grid{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.card{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;width:100%;padding:.85rem .5rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:inherit;font:inherit}
-.card img{display:block;width:7.5rem;height:5.5rem;object-fit:cover;border-radius:3px;background:var(--chip)}
+#grid{display:flex;flex-direction:column;gap:1rem}
+.card{display:grid;grid-template-columns:11rem 1fr;gap:1.25rem;width:100%;padding:1.1rem 1.1rem 1.1rem 1rem;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--c,var(--c1));border-radius:8px;cursor:pointer;color:inherit;font:inherit}
+.card img{display:block;width:11rem;height:8.5rem;object-fit:cover;border-radius:5px;background:var(--chip)}
 .card .cap{min-width:0}
-.card .desc{margin:.3rem 0 0;font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card h2{font-size:1.1875rem}
-.no{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400;margin-right:.4rem}
-.card .meta{margin-top:.25rem;font-size:.875rem;color:var(--muted)}
-.card:hover{background:var(--surface)}
+.card h2{font-size:1.45rem}
+.no{display:inline-block;background:var(--c,var(--c1));color:#fff;border-radius:999px;padding:.05rem .65rem;margin-right:.6rem;font:600 .9rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;vertical-align:.15em}
+.where{margin-top:.4rem;font-size:1rem}
+.where b{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.5rem}
+.lab{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:3.6rem}
+.card .desc{margin:.65rem 0 0;font-size:1rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.card:hover{box-shadow:0 4px 14px rgba(40,30,10,.12);border-color:var(--c,var(--c1))}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .empty{padding:3rem 0;text-align:center;color:var(--muted)}
 .empty button{margin-top:.75rem}
-dialog{width:min(52rem,94vw);max-height:92vh;overflow-y:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+dialog{width:min(52rem,94vw);max-height:92vh;overflow-y:auto;padding:0;border:1px solid var(--line);border-top:8px solid var(--c,var(--accent));border-radius:8px;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(20,18,12,.7)}
 header .act{margin-top:1rem}
 .d-in{padding:1.25rem;display:grid;gap:1rem}
@@ -43,13 +47,18 @@ header .act{margin-top:1rem}
 .thumbs button[aria-current="true"]{border-color:var(--accent)}
 .thumbs img{width:4.5rem;height:4.5rem;object-fit:cover;border-radius:2px}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
-.chips li{background:var(--chip);border-radius:999px;padding:.15rem .7rem;font-size:.875rem}
+.chips li,.chip{background:var(--chip);border-radius:999px;padding:.15rem .75rem;font-size:.875rem;list-style:none}
+.chip.g{background:color-mix(in srgb,var(--c,var(--c1)) 18%,#fff);border:1px solid color-mix(in srgb,var(--c,var(--c1)) 40%,#fff)}
+.thumbs button[aria-current="true"]{border-color:var(--c,var(--accent))}
 .d-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
 .d-head h2{font-size:1.75rem}
 .d-desc{white-space:pre-line;overflow-wrap:anywhere;max-width:42rem;margin:0;line-height:1.65}
+.d-desc.b{padding-left:1.1rem;text-indent:-1.1rem;margin-top:-.4rem}
+.d-desc a{color:var(--c3)}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.9375rem}
 dt{color:var(--muted)}dd{margin:0}
 footer{max-width:62rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:var(--muted);font-size:.875rem}
+@media(max-width:38rem){.card{grid-template-columns:1fr}.card img{width:100%;height:13rem}}
 </style>
 </head>
 <body>
@@ -91,10 +100,14 @@ const CONFIG = {
   about: {
     title: 'About the project',
     photo: 'about.jpg',
-    photoAlt: 'The teacher holding a woodworking project',
+    photoAlt: 'Peleg Bates with a woodworking project',
     paragraphs: [
-      'This collection gathers woodworking projects made by students in Waldorf elementary schools around the world, shared by their teachers.',
-      'Replace this paragraph with a few words about yourself and why you started the collection.'
+      'The Waldorf Woodworking Projects Survey was created to share woodworking projects from Waldorf primary schools around the world. Its goals are:',
+      '• To share ideas between woodworking teachers.',
+      '• To paint a broad picture of what is being done in Waldorf woodworking classes worldwide at this point in time.',
+      '• To strengthen the sense of community among teachers.',
+      'To all my fellow teachers: thank you very much for taking part in this project, and may our shared road in education be brightly lit.',
+      'Peleg Bates\nContact: pelegnubi@gmail.com'
     ]
   }
 };
@@ -137,6 +150,7 @@ function toProjects(rows){
     if(/agree|consent/.test(h)) return '';
     if(h.includes('country')) return 'country';
     if(h.includes('school')) return 'school';
+    if(h.includes('city')) return 'city';
     if(/name/.test(h) && /project/.test(h)) return 'name';
     if(/photo|image|picture/.test(h)) return 'images';
     if(/free text|descri/.test(h)) return 'description';
@@ -149,7 +163,7 @@ function toProjects(rows){
   const hasApproved = cols.includes('approved');
   const out = []; let num = 0;
   rows.slice(1).forEach(cells=>{
-    const meta = {country:'', school:'', approved:''};
+    const meta = {country:'', school:'', city:'', approved:''};
     const projects = []; let cur = null;
     cols.forEach((k,i)=>{
       const v = (cells[i]||'').trim();
@@ -163,7 +177,8 @@ function toProjects(rows){
       if(!p.name) return;
       num++; if(!ok) return;
       out.push({ num, name:p.name, images:urls(p.images), grades:list(p.grades), tools:list(p.tools),
-        description:p.description, country:meta.country, school:meta.school });
+        description:p.description, country:meta.country,
+        school:[meta.school, meta.city].filter(Boolean).join(' – ') });
     });
   });
   return out;
@@ -195,6 +210,8 @@ function apply(reshuffle){
   render();
 }
 
+const colorOf = p => `var(--c${(p.num - 1) % 6 + 1})`;
+
 function render(){
   $('count').textContent = view.length + (view.length===1 ? ' project' : ' projects');
   if(!view.length){
@@ -203,27 +220,29 @@ function render(){
     return;
   }
   $('grid').innerHTML = view.map((p,i)=>`
-    <button class="card" type="button" data-i="${i}">
+    <button class="card" type="button" data-i="${i}" style="--c:${colorOf(p)}">
       ${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">` : '<span></span>'}
       <div class="cap"><h2><span class="no">#${p.num}</span>${esc(p.name)}</h2>
-      <div class="meta">${esc([p.country, p.grades.join(', ')].filter(Boolean).join(' – '))}</div>
-      ${p.tools.length ? `<div class="meta">${esc(p.tools.join(', '))}</div>` : ''}
+      ${(p.country || p.school) ? `<div class="where">${[p.country ? `<b>${esc(p.country)}</b>` : '', p.school ? esc(p.school) : ''].filter(Boolean).join(' &middot; ')}</div>` : ''}
+      ${p.grades.length ? `<div class="row"><span class="lab">Grades</span>${p.grades.map(g=>`<span class="chip g">${esc(g)}</span>`).join('')}</div>` : ''}
+      ${p.tools.length ? `<div class="row"><span class="lab">Tools</span>${p.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
       ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}</div>
     </button>`).join('');
 }
 
 function openProject(p){
   const imgs = p.images;
+  $('dlg').style.setProperty('--c', colorOf(p));
   $('dBody').innerHTML = `
     <div class="d-head"><h2 id="dName"><span class="no">#${p.num}</span>${esc(p.name)}</h2><button class="act" type="button" id="close">Close</button></div>
-    ${imgs.length ? `<img class="d-main" id="dMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">` : ''}
-    ${imgs.length>1 ? `<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-u="${esc(u)}" aria-label="Photo ${i+1}" ${i===0?'aria-current="true"':''}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
     <dl>
-      ${p.grades.length?`<dt>Grades</dt><dd>${esc(p.grades.join(', '))}</dd>`:''}
       ${p.country?`<dt>Country</dt><dd>${esc(p.country)}</dd>`:''}
       ${p.school?`<dt>School</dt><dd>${esc(p.school)}</dd>`:''}
+      ${p.grades.length?`<dt>Grades</dt><dd><ul class="chips">${p.grades.map(g=>`<li class="chip g">${esc(g)}</li>`).join('')}</ul></dd>`:''}
       ${p.tools.length?`<dt>Tools</dt><dd><ul class="chips">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></dd>`:''}
     </dl>
+    ${imgs.length ? `<img class="d-main" id="dMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">` : ''}
+    ${imgs.length>1 ? `<div class="thumbs">${imgs.map((u,i)=>`<button type="button" data-u="${esc(u)}" aria-label="Photo ${i+1}" ${i===0?'aria-current="true"':''}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
     ${p.description ? `<p class="d-desc">${esc(p.description)}</p>` : ''}`;
   $('close').onclick = () => $('dlg').close();
   $('dBody').querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{
@@ -234,12 +253,14 @@ function openProject(p){
   $('dlg').showModal();
 }
 
+const linkify = h => h.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, m => `<a href="mailto:${m}">${m}</a>`);
+
 function openAbout(){
   const a = CONFIG.about;
   $('aboutBody').innerHTML = `
     <div class="d-head"><h2 id="aboutTitle">${esc(a.title)}</h2><button class="act" type="button" id="aboutClose">Close</button></div>
     ${a.photo ? `<img class="d-main" src="${esc(a.photo)}" alt="${esc(a.photoAlt)}" onerror="this.remove()">` : ''}
-    ${a.paragraphs.map(t=>`<p class="d-desc">${esc(t)}</p>`).join('')}`;
+    ${a.paragraphs.map(t=>`<p class="d-desc${t.startsWith('•') ? ' b' : ''}">${linkify(esc(t))}</p>`).join('')}`;
   $('aboutClose').onclick = () => $('aboutDlg').close();
   $('aboutDlg').showModal();
 }

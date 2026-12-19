@@ -85,7 +85,7 @@ footer{max-width:62rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:var(--muted
    csvUrl: paste the "Publish to web" CSV link of your Google Sheet here.
    While it is empty, the page shows the sample projects below. */
 const CONFIG = {
-  csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRExtfLraO_QnTWvAwBr5oJIH3Ad-NggQw0XIoYwDftMb5Oh-dtTbvs_Ye0jFzj81EIGJpmbZd0ATnu/pub?output=csv',
+  csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRExtfLraO_QnTWvAwBr5oJIH3Ad-NggQw0XIoYwDftMb5Oh-dtTbvs_Ye0jFzj81EIGJpmbZd0ATnu/pub?gid=1146700003&single=true&output=csv',
   maxProjects: 20,
   /* "About the project" window. Put your photo next to index.html and set its file name here. */
   about: {
@@ -127,8 +127,9 @@ const urls = s => (s||'').split(/[\s,]+/).filter(x=>/^https?:\/\//.test(x));
 
 /* Reads the sheet by position: every header that looks like a project name starts a new project,
    and the photos, grades, tools and description columns after it belong to that project.
-   Country, school and approved are read once per row. Works with any wording of the labels
-   that contains words such as name, photo, grade, tool, description. */
+   Country, school and approved are read once per row. A project name header must contain both
+   "name" and "project"; the other headers need photo, grade, tool or free text/description.
+   Tally's extra per-option columns (the ones with a bracket) are ignored. */
 function toProjects(rows){
   const kind = h => {
     h = h.trim().toLowerCase();
@@ -136,11 +137,12 @@ function toProjects(rows){
     if(/agree|consent/.test(h)) return '';
     if(h.includes('country')) return 'country';
     if(h.includes('school')) return 'school';
-    if(h.includes('name')) return 'name';
+    if(/name/.test(h) && /project/.test(h)) return 'name';
     if(/photo|image|picture/.test(h)) return 'images';
+    if(/free text|descri/.test(h)) return 'description';
+    if(h.includes('(')) return '';   /* Tally's per-option TRUE/FALSE columns */
     if(h.includes('grade')) return 'grades';
     if(h.includes('tool')) return 'tools';
-    if(h.includes('descri')) return 'description';
     return '';
   };
   const cols = rows[0].map(kind);
@@ -202,7 +204,7 @@ function render(){
   }
   $('grid').innerHTML = view.map((p,i)=>`
     <button class="card" type="button" data-i="${i}">
-      ${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '<span></span>'}
+      ${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">` : '<span></span>'}
       <div class="cap"><h2><span class="no">#${p.num}</span>${esc(p.name)}</h2>
       <div class="meta">${esc([p.country, p.grades.join(', ')].filter(Boolean).join(' – '))}</div>
       ${p.tools.length ? `<div class="meta">${esc(p.tools.join(', '))}</div>` : ''}
